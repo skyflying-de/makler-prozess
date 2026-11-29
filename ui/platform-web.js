@@ -254,6 +254,11 @@
       if (rel) { rel = safeRel(rel); const n = await uniqueName(rel, name); await putFile(rel + "/" + n, u8, true); if (open) await openBytes(u8, n); return { file: n, rel: safeRel(rel + "/" + n) }; }
       await shareFile(u8, name, { title: name }); return { file: name, rel: null };
     },
+    async pdfBytes({ name, rel, open, b64: data }) {
+      const u8 = unb64(data || "");
+      if (rel) { rel = safeRel(rel); const n = await uniqueName(rel, name); await putFile(rel + "/" + n, u8, true); if (open) await openBytes(u8, n); return { file: n, rel: safeRel(rel + "/" + n) }; }
+      await shareFile(u8, name, { title: name }); return { file: name, rel: null };
+    },
     async print() {
       if (NATIVE) { const u8 = await renderPdf(); await shareFile(u8, "Druck.pdf", { title: "Drucken" }); return { ok: true }; }
       window.print(); return { ok: true };

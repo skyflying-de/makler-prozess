@@ -18,6 +18,7 @@ contextBridge.exposeInMainWorld("api", {
   writeImage: o => call("writeImage", o),
   deleteFile: r => call("deleteFile", r),
   pdf: o => call("pdf", o),
+  pdfBytes: o => call("pdfBytes", o),
   print: () => call("print"),
   saveText: o => call("saveText", o),
   mail: o => call("mail", o),

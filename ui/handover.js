@@ -261,7 +261,7 @@ function hoObjTab(o) {
   h += `</div>`;
   // Stammdaten
   h += `<div class="card"><h2>${ic("home", 'style="width:17px"')}Übergabe-Stammdaten<span class="hint">Grundlage für neue Protokolle${H.src ? " · ursprünglich aus " + esc(H.src) : ""}</span></h2>
-    <div class="hosec"><div class="hosh"><b>Räume</b><button class="btn sm" onclick="hoEdit('${o.id}','rooms')">${ic("edit")}Bearbeiten</button></div><div class="horooms">${H.rooms.map(r => `<span>${esc(r.name)}</span>`).join("") || '<span class="hint">keine</span>'}</div></div>
+    <div class="hosec"><div class="hosh"><b>Räume</b><button class="btn sm" onclick="hoEdit('${o.id}','rooms')">${ic("edit")}Bearbeiten</button></div><div class="horooms">${H.rooms.map(r => `<span>${esc(r.name)}${parseInt(r.key) ? ` · 🔑 ${parseInt(r.key)}` : ""}</span>`).join("") || '<span class="hint">keine</span>'}</div></div>
     <div class="hogrid"><div class="hosec"><div class="hosh"><b>Zähler</b><button class="btn sm" onclick="hoEdit('${o.id}','meters')">${ic("edit")}Bearbeiten</button></div>
       <table class="mini"><tr><th>Art</th><th>Nummer</th><th>Lage</th><th>letzter Stand</th></tr>${H.meters.map(m => `<tr><td>${esc(m.label)}</td><td>${esc(m.nr || "–")}</td><td>${esc(m.loc || "")}</td><td>${m.last ? `${esc(m.last.stand)} · ${dt(m.last.date)}` : "–"}</td></tr>`).join("") || '<tr><td colspan="4" class="hint">keine</td></tr>'}</table></div>
      <div class="hosec"><div class="hosh"><b>Schlüssel</b><button class="btn sm" onclick="hoEdit('${o.id}','keys')">${ic("edit")}Bearbeiten</button></div>
@@ -273,11 +273,11 @@ function hoObjTab(o) {
 /* ---------- Stammdaten bearbeiten (Zeilen anlegen / ändern / löschen / sortieren) ---------- */
 function hoEdit(oid, kind) {
   const o = objBy(oid), H = hoEnsure(o);
-  const cols = { rooms: [["name", "Raum"]], devices: [["label", "Gerät / Prüfpunkt"]], meters: [["label", "Art"], ["nr", "Zählernummer"], ["loc", "Lage"]], keys: [["label", "Schlüssel"], ["n", "Anzahl"], ["note", "Bemerkung"]] }[kind];
+  const cols = { rooms: [["name", "Raum"], ["key", "Zimmerschlüssel"]], devices: [["label", "Gerät / Prüfpunkt"]], meters: [["label", "Art"], ["nr", "Zählernummer"], ["loc", "Lage"]], keys: [["label", "Schlüssel"], ["n", "Anzahl"], ["note", "Bemerkung"]] }[kind];
   const title = { rooms: "Räume (umbenennen, hinzufügen, löschen)", devices: "Einbauküche / Geräte", meters: "Zähler", keys: "Schlüssel" }[kind];
   let rows = H[kind].map(x => ({ ...x }));
   const ov = modal(title + " · " + o.title, `<div class="hoedit"></div><button class="btn sm" type="button" data-add>${ic("plus")}Zeile hinzufügen</button>
-    <p class="hint">${kind === "rooms" ? "Raumnamen direkt im Feld ändern (z. B. „Kinderzimmer“ → „Arbeitszimmer“). Gilt für neue Protokolle und wird in noch nicht unterschriebene Protokolle übernommen; unterschriebene bleiben unverändert. " : "Gilt für neue Protokolle; bestehende Protokolle bleiben unverändert. "}Reihenfolge mit ▲▼.</p>`, { wide: kind === "meters" || kind === "keys", onOk: () => {
+    <p class="hint">${kind === "rooms" ? "Raumnamen direkt im Feld ändern (z. B. „Kinderzimmer“ → „Arbeitszimmer“). „Zimmerschlüssel“: Anzahl, falls der Raum einen eigenen Schlüssel hat (leer = entfällt). Gilt für neue Protokolle und wird in noch nicht unterschriebene Protokolle übernommen; unterschriebene bleiben unverändert. " : "Gilt für neue Protokolle; bestehende Protokolle bleiben unverändert. "}Reihenfolge mit ▲▼.</p>`, { wide: kind === "meters" || kind === "keys", onOk: () => {
       grab(); const keyF = cols[0][0];
       const clean = rows.filter(r => String(r[keyF] || "").trim());
       clean.forEach(r => { r[keyF] = r[keyF].trim(); if (!r.id) r.id = hoId(o.id, kind[0], r[keyF], Date.now(), Math.random()); });
@@ -294,7 +294,7 @@ function hoEdit(oid, kind) {
   const box = ov.querySelector(".hoedit");
   const grab = () => box.querySelectorAll(".hor").forEach((el, k) => cols.forEach(([f]) => { rows[k][f] = el.querySelector(`[data-f="${f}"]`).value; }));
   const draw = () => {
-    box.innerHTML = rows.map((r, k) => `<div class="hor">${cols.map(([f, l]) => `<input data-f="${f}" value="${esc(r[f] || "")}" placeholder="${l}" ${f === "n" ? 'inputmode="numeric" style="max-width:90px"' : ""}>`).join("")}
+    box.innerHTML = rows.map((r, k) => `<div class="hor">${cols.map(([f, l]) => `<input data-f="${f}" value="${esc(r[f] || "")}" placeholder="${l}" ${f === "n" || f === "key" ? `inputmode="numeric" style="max-width:${f === "key" ? 150 : 90}px"` : ""}>`).join("")}
       <button class="ib" type="button" data-up="${k}" aria-label="nach oben" ${k ? "" : "disabled"}>▲</button><button class="ib" type="button" data-dn="${k}" aria-label="nach unten" ${k < rows.length - 1 ? "" : "disabled"}>▼</button><button class="ib" type="button" data-rm="${k}" aria-label="löschen">${ic("trash")}</button></div>`).join("") || '<div class="hint">Keine Einträge.</div>';
     box.querySelectorAll("[data-up]").forEach(b => b.onclick = () => { grab(); const k = +b.dataset.up; [rows[k - 1], rows[k]] = [rows[k], rows[k - 1]]; draw(); });
     box.querySelectorAll("[data-dn]").forEach(b => b.onclick = () => { grab(); const k = +b.dataset.dn; [rows[k + 1], rows[k]] = [rows[k], rows[k + 1]]; draw(); });

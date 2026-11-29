@@ -9,7 +9,7 @@
   "use strict";
   const SEP = "\u001f", KEY = "\u001e", ORD = "\u001d", MANI = "\u0003lock";
   const COLLS = ["objects", "cases", "entries", "tasks", "protocols"];
-  const PROTO_CONTENT = new Set(["sections", "date", "kind", "states"]);
+  const PROTO_CONTENT = new Set(["sections", "date", "kind", "states", "head", "extra", "sigX", "fmt"]); // nach der Unterschrift gesperrte Inhalte
   const te = new TextEncoder(), td = new TextDecoder();
 
   /* ---------- Zerlegen / Zusammensetzen ---------- */

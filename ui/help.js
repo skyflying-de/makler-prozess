@@ -44,20 +44,25 @@ const HELP=[
 <p><b>Falldaten</b> / <b>Objektdaten</b>: Erfassung in der unter Einstellungen festgelegten Reihenfolge; Pflichtfelder mit Fortschrittsanzeige.</p>
 <p><b>Termine & Wiedervorlagen</b> direkt am Fall.</p>`},
 {id:"protokoll",title:"Übergabeprotokoll",shot:"06_protokoll",html:`
-<p>Bei Vermietungen im Tab <b>Übergabeprotokoll</b>. Ablauf:</p>
-<ol><li><b>+ Einzug</b> oder <b>+ Auszug</b> – Basis und Übernahme wählen (siehe „Übergabe am Objekt“), danach öffnet sich das Erfassungsfenster (Touch).</li><li>Räume, Küche, Zähler, Schlüssel erfassen – mit Fotos.</li>
-<li><b>Fertig → Unterschrift</b>: <b>Digital am Gerät</b> (alle unterschreiben auf dem Bildschirm, PDF wird abgelegt) oder <b>Ausdruck auf Papier</b> (drucken, unterschreiben, Scan hochladen).</li>
-<li>Bei digital: Versand an den Mieter – die E-Mail-Adresse wird abgefragt und in den Falldaten gespeichert; das Einverständnis ist Pflicht.</li></ol>
-<p>Nach der Unterschrift ist das Protokoll gesperrt (Admin kann entsperren).</p>`},
+<p>Bei Vermietungen im Tab <b>Übergabeprotokoll</b>. Das Protokoll folgt der Büro-Vorlage: je Raum werden nur <b>Mängel</b> erfasst – ein „in Ordnung“ je Prüfpunkt gibt es nicht mehr.</p>
+<ol><li><b>+ Einzug</b> oder <b>+ Auszug</b> – Basis und Übernahme wählen (siehe „Übergabe am Objekt“), danach öffnet sich das Erfassungsfenster (Touch).</li>
+<li><b>Allgemeines</b> (Uhrzeit, Anwesende, bei Auszug neue Anschrift des Mieters), dann <b>jeder Raum</b>, <b>Zählerstände</b>, <b>Schlüssel</b>, <b>Abschluss</b>.</li>
+<li><b>Fertig → Unterschrift</b>: <b>Digital am Gerät</b> (Vermieter, jeder Mieter, Makler und ggf. weitere Personen unterschreiben; das PDF wird im Fall abgelegt) oder <b>Ausdruck auf Papier</b> (drucken, unterschreiben, Scan hochladen).</li>
+<li>Bei digital: Versand an den Mieter – E-Mail-Adresse und Einverständnis werden abgefragt.</li></ol>
+<h3>PDF</h3><p>Das PDF wird auf PC, Tablet und in der Browser-App gleich erzeugt – aus echtem Text (durchsuchbar, klein). Ein Mangel samt Fotos, ein Foto und der Unterschriftenblock werden nie über einen Seitenumbruch getrennt; jede Seite trägt „Seite x von y“. Kleine Fotos stehen beim Mangel, groß im <b>Fotoanhang</b> mit gleicher Nummer. Die <b>Druckvorschau</b> zeigt genau dieses PDF.</p>
+<h3>Wo finde ich …</h3><ul><li><b>Neue Anschrift</b> des ausziehenden Mieters: im PDF-Kopf, im Fall unter Falldaten → „Neue Anschrift Mieter“ (wenn beim Erfassen angehakt) und in der Ansicht des Protokolls.</li>
+<li><b>Hinweistext</b> („Dieses Protokoll dokumentiert …“): Einstellungen → Design &amp; Dokumente → Übergabeprotokoll.</li>
+<li><b>Fehlende Schlüssel</b>: mit „Nachreichung bis“ wird automatisch eine Wiedervorlage im Fall angelegt.</li></ul>
+<p>Nach der Unterschrift ist das Protokoll gesperrt (Admin kann entsperren). Bestehende Protokolle im bisherigen Format (Prüfpunkte) bleiben unverändert und werden im neuen PDF-Satz gedruckt.</p>`},
 {id:"erfassung",title:"Protokoll-Erfassung (Touch)",shot:"07_erfassung",html:`
-<p>Vollflächiges Fenster für Tablet oder Notebook mit Touch. Links die Seiten (jeder Raum eine Seite), unten <b>Zurück / Weiter</b>.</p>
-<ul><li>Zustand per großer Taste; nochmaliges Tippen hebt auf. „Alle übrigen in Ordnung“ füllt den Rest.</li>
-<li><b>+ Foto 📷</b> öffnet am Tablet die Kamera; beliebig viele Fotos je Prüfpunkt (Zähler „n Fotos“). Fotos werden im Datenordner abgelegt.</li>
-<li>Je Raum: Haken <b>Zimmertürschlüssel</b> (Standard aus) und das blaue <b>＋</b>: <b>Anmerkung / weiterer Mangel</b> (Typ, Text, Fotos – Mängel zählen in der Mängelübersicht), <b>Sonstiges</b> ergänzen, <b>Anleitung</b> erfassen (Raum vorbelegt).</li>
-<li><b>＋ Sonstiges</b> in der Kopfzeile öffnet jederzeit das Feld „Sonstiges“ (steht oberhalb der Vereinbarungen); aus einem Raum heraus beginnt die neue Zeile mit „[Raum]“.</li>
-<li>Seite <b>Unterlagen</b>: Block <b>Anleitungen</b> mit „＋ Anleitung“ – Bezeichnung, Raum, übergeben (Papier / digital / nicht übergeben), Foto.</li>
-<li>Schlüssel per − / +. Zählerstände mit Foto als Nachweis.</li><li><b>Abschluss</b>: offene Punkte, Mängel, Druckvorschau, Unterschrift.</li>
-<li>Tasten: ← → blättern, Esc schließen. Alles wird sofort gespeichert.</li></ul>`},
+<p>Vollflächiges Fenster für Tablet oder Notebook mit Touch. Links (im Hochformat oben) die Seiten, unten <b>Zurück / Weiter</b>. Alles wird sofort gespeichert.</p>
+<ul><li><b>Allgemeines</b>: Datum, Uhrzeit, Anwesende antippen (an/aus), „+ Person“; bei Auszug die <b>neue Anschrift</b> des Mieters (Haken: auch im Fall speichern).</li>
+<li><b>Raum</b>: <b>Zimmerschlüssel</b> Ja / Nein / entfällt (bei Ja Anzahl und Bezeichnung; am Objekt vorbelegbar). <b>+ Mangel</b> legt den nächsten nummerierten Mangel an (1, 2, 3 …) – Beschreibung tippen oder diktieren, <b>+ Foto 📷</b> öffnet die Kamera. Ohne Mangel: <b>✓ Raum geprüft – keine Mängel</b>. Dazu Fotos zum Raum (optional) und <b>Bemerkungen / Vereinbarungen / noch auszuführende Arbeiten</b>.</li>
+<li>Übernommene Mängel aus dem vorherigen Protokoll stehen mit „aus … übernommen“, behobene mit „✓ behoben seit …“.</li>
+<li><b>Zählerstände</b>: Nummer (vom Objekt), Stand mit Vorwert, Foto als Nachweis; „nicht vorhanden“ blendet den Zähler im PDF aus; „+ Zähler“ für weitere.</li>
+<li><b>Schlüssel</b>: Übergeben Ja/Nein, Anzahl per − / + oder direkt eintippen, Bemerkung; Zimmerschlüssel aus den Räumen stehen mit in der Liste (Änderung gilt auch im Raum); Summe; „+ Schlüssel / Zubehör“; <b>fehlende Schlüssel</b> mit „Nachreichung bis“ und Wiedervorlage.</li>
+<li><b>Abschluss</b>: allgemeiner Zustand (automatisch aus den Räumen, überschreibbar), Feststellungen, letzte Renovierung (wird ans Objekt übernommen), Fotos (automatisch), Anlagen und Anleitungen, sonstige Bemerkungen, <b>+ Unterschrift</b> für Zeuge oder weitere Personen, Druckvorschau, <b>Fertig → Unterschrift</b>.</li>
+<li>Tasten: ← → blättern, Esc schließen.</li></ul>`},
 {id:"abrechnung",title:"Abschluss & Abrechnung",shot:"08_abrechnung",html:`
 <p>Je Fall wählbare <b>Abrechnungsart</b>: Courtage (Zeit nur Nachweis), Stunden nach Leistungskatalog, Courtage + Zusatzleistungen (ankreuzen) oder Pauschale.</p>
 <p><b>Drucken / PDF</b> erzeugt den Leistungsnachweis im Firmendesign (Druckvorschau mit „Drucken“ und „Als PDF speichern“).</p>`},

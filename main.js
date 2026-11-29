@@ -280,6 +280,14 @@ h("pdf", async ({ name, rel, open }) => {
   fs.writeFileSync(file, buf); if (open) shell.openPath(file);
   return { file, rel: rel ? safeRel(rel + "/" + path.basename(file)) : null };
 });
+// fertiges PDF (z. B. Übergabeprotokoll aus der PDF-Engine) speichern: in den Ablageordner oder per Speichern-Dialog
+h("pdfBytes", async ({ name, rel, open, b64 }) => {
+  const buf = Buffer.from(b64 || "", "base64"); let file;
+  if (rel) { const dir = absFromRel(rel); fs.mkdirSync(dir, { recursive: true }); file = path.join(dir, uniqueName(dir, name)); }
+  else { const r = await dialog.showSaveDialog(win, { title: "PDF speichern", defaultPath: path.join(app.getPath("documents"), name), filters: [{ name: "PDF", extensions: ["pdf"] }] }); if (r.canceled) return null; file = r.filePath; }
+  fs.writeFileSync(file, buf); if (open) shell.openPath(file);
+  return { file, rel: rel ? safeRel(rel + "/" + path.basename(file)) : null };
+});
 h("print", () => new Promise(res => win.webContents.print({ printBackground: true }, (ok, err) => res({ ok, err }))));
 h("saveText", async ({ name, text }) => {
   const r = await dialog.showSaveDialog(win, { title: "Speichern", defaultPath: path.join(app.getPath("documents"), name), filters: [{ name: "JSON", extensions: ["json"] }] });

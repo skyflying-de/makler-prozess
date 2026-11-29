@@ -1,5 +1,20 @@
 # Changelog – Makler-Prozess
 
+## 2.7.0 – 2026-11-29
+Neues Übergabeprotokoll nach der Büro-Vorlage und neuer PDF-Aufbau: keine überlappenden Buchstaben mehr, saubere Seitenumbrüche.
+
+- **Neuer PDF-Aufbau** (PC, Tablet, Web identisch): echter Text statt Bild, keine überlappenden Buchstaben; Mängel, Tabellen und Unterschriften werden nicht mehr durch Seitenumbrüche zerschnitten (Tabellenkopf wiederholt sich); Fußzeile „Seite x von y“; Fotos klein beim Mangel plus Fotoanhang. Gilt auch für alte Protokolle beim erneuten Drucken.
+- **Neues Protokollformat** (nur für neue Protokolle; alte bleiben unverändert): Kopf mit Uhrzeit, Anwesenden und bei Auszug neuer Anschrift des Mieters (wird ins Fallfeld „Neue Anschrift Mieter“ übernommen).
+- **Räume:** nur noch Mängel erfassen – nummeriert 1, 2, 3 mit Text und Fotos, ohne Bauteil-Auswahl; „Raum geprüft – keine Mängel“; optionale Raumfotos; Bemerkungen/Vereinbarungen; Zimmerschlüssel Ja/Nein/entfällt mit Anzahl und Bezeichnung (am Objekt vorbelegbar).
+- **Zähler:** „nicht vorhanden“ und „+ Zähler“.
+- **Schlüssel:** Ja/Nein, Anzahl per −/+ oder Eingabe, Bemerkung, Zimmerschlüssel, Gesamtzahl, „+ Schlüssel“; fehlende Schlüssel mit Nachreichungsdatum legen eine Wiedervorlage im Fall an.
+- **Abschluss:** Allgemeiner Zustand automatisch (überschreibbar), letzte Renovierung (wird ans Objekt zurückgeschrieben), „Fotos angefertigt“ automatisch, Anlagen, sonstige Bemerkungen; Hinweistext aus der Büro-Vorlage. Kein Energieausweis im Protokoll.
+- **Unterschriften:** Vermieter, je Mieter eine, Makler, plus „+ Unterschrift“ für weitere Personen.
+- **Mischbetrieb:** Geräte mit 2.6 zeigen und drucken neue Protokolle lesbar (Mängel über Anmerkungen), sollen sie aber nicht unterschreiben – Warnhinweis in der Erfassung. Tablet braucht die neue APK.
+- **Behoben:** Kalender-Wochenansicht auf schmalen Tablets im Hochformat breiter als der Bildschirm.
+- **Doku:** Hilfe-Themen „Protokoll“ und „Erfassung“ sowie Anleitung mit neuen Bildern.
+- Tests: neuer E2E-Test proto2.e2e.js (87 Prüfungen, u. a. Überlappungsprüfung im PDF, Seitenumbrüche, Grenzfälle, Mischbetrieb mit 2.6.0); bestehende Tests angepasst; Layout-Prüfung um die neuen Erfassungsseiten erweitert
+
 ## 2.6.0 – 2026-11-06
 Fälle und Objekte archivieren, zurückholen und endgültig löschen – mit Aufbewahrungsfrist.
 
