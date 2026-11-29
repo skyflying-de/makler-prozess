@@ -20,6 +20,7 @@ const png = (p, col) => { // kleines Testbild erzeugen
   await w.setViewportSize({ width: 1280, height: 800 }); await w.waitForTimeout(900);
   await w.click("[data-a=next]"); await w.waitForTimeout(300); await w.click("[data-s=demo]"); await w.click("[data-a=next]"); await w.waitForTimeout(200);
   await w.fill("[name=wn]", "Sandra Lugt"); await w.fill("[name=ws]", "SL"); await w.click("[data-a=next]"); await w.waitForTimeout(1300); await w.keyboard.press("Escape");
+  await w.evaluate(() => { window.MP_LEGACY_PROTO = true; }); // prüft das bisherige Protokollformat (bestehende Protokolle); neues Format: proto2.e2e.js
   const shot = n => w.screenshot({ path: path.join(SHOTS, n + ".png") });
 
   console.log("1) Feld „Sonstiges“ in Vorlage und Protokollen");

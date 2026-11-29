@@ -13,6 +13,7 @@ let fails = 0, checks = 0; const ok = (c, m) => { checks++; if (c) console.log("
   await w.setViewportSize({ width: 1360, height: 860 }); await w.waitForTimeout(900);
   await w.click("[data-a=next]"); await w.waitForTimeout(300); await w.click("[data-s=demo]"); await w.click("[data-a=next]"); await w.waitForTimeout(200);
   await w.fill("[name=wn]", "Sandra Lugt"); await w.fill("[name=ws]", "SL"); await w.click("[data-a=next]"); await w.waitForTimeout(1300); await w.keyboard.press("Escape");
+  await w.evaluate(() => { window.MP_LEGACY_PROTO = true; }); // prüft das bisherige Protokollformat (bestehende Protokolle); neues Format: proto2.e2e.js
   const shot = n => w.screenshot({ path: path.join(SHOTS, n + ".png") });
 
   console.log("1) Übergabe-Stammdaten aus letztem Protokoll");
@@ -36,7 +37,7 @@ let fails = 0, checks = 0; const ok = (c, m) => { checks++; if (c) console.log("
   const ed = await w.evaluate(() => objBy(__oid).handover.meters.map(x => x.label + ":" + x.nr));
   ok(ed.includes("Gas Keller:GK-77") && ed.length === m.meters && !ed.some(x => x.startsWith(m.m0.label + ":")), "Zähler hinzugefügt, sortiert und gelöscht: " + ed.slice(-3).join(" | "));
   await w.click(".hosh:has-text('Räume') button"); await w.waitForTimeout(200); await w.click(".ov [data-add]");
-  await w.locator(".ov .hor").last().locator("input").fill("Gäste-WC"); await w.click(".ov [data-x=ok]"); await w.waitForTimeout(200);
+  await w.locator(".ov .hor").last().locator("input[data-f=name]").fill("Gäste-WC"); await w.click(".ov [data-x=ok]"); await w.waitForTimeout(200);
   ok(await w.evaluate(() => objBy(__oid).handover.rooms.some(r => r.name === "Gäste-WC")), "Raum hinzugefügt");
 
   console.log("3) Neues Protokoll: Basis, Übernahme, Mängelprüfung");

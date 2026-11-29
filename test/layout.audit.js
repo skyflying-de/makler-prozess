@@ -35,6 +35,13 @@ const SCENES = [
   ["faelle-archiv", "FARCH=true;go('faelle')", true],
   ["objekte-archiv", "OARCH=true;go('objekte')", true],
   ["archiv-zurueck", "delete caseBy(window.__arc).archived;FARCH=false;OARCH=false;go('start')", true],
+  ["cap2-kopf", "closeCap&&CAP&&closeCap();if(!window.__p2){const b=DB.protocols.find(p=>!p.fmt),c=caseBy(b.caseId),p=makeProtocol(DB.settings,c,'Auszug',DB.ui.user,{});DB.protocols.push(p);const r=p2Rooms(p);r[1].defects.push({id:uid(),text:'Scharnier Terrassentür, Farbe abgeplatzt',photos:[demoPhoto('Scharnier','#996633')]});r[1].key={s:'ja',n:'1',label:'Küche'};r[0].checked=true;save();window.__p2=p.id}openCapture(window.__p2,0)"],
+  ["cap2-raum", "openCapture(window.__p2,2)"], ["cap2-raum-leer", "openCapture(window.__p2,3)"],
+  ["cap2-zaehler", "openCapture(window.__p2,capPages(pById(window.__p2)).findIndex(x=>x.t==='meters'))"],
+  ["cap2-schluessel", "openCapture(window.__p2,capPages(pById(window.__p2)).findIndex(x=>x.t==='keys'))"],
+  ["cap2-abschluss", "openCapture(window.__p2,99)"],
+  ["fall-proto2", "closeCap();TAB='proto';PSEL=window.__p2;go('fall',pById(window.__p2).caseId)"],
+  ["dlg-unterschrift2", "signDigital(window.__p2)"], ["vorschau2", "ppPreview(window.__p2)"],
   ["druckvorschau", "printDoc(buildProtoDoc(DB.protocols[0]))"], ["hilfe", "help()"]
 ];
 const AUDIT = () => {
@@ -61,7 +68,7 @@ async function run(kind, page, vps, report, setup) {
     for (const [sc, code, deskOnly] of SCENES) {
       if (deskOnly && kind === "tablet") continue;
       try { await Promise.race([page.evaluate(c => { document.querySelectorAll(".ov,.pvov,.helpov,.pop,.lightbox").forEach(x => { if (!x.classList.contains("hodlg")) x.remove(); }); if (!/data-p=folder/.test(c)) document.querySelectorAll(".wiz").forEach(x => x.remove()); (0, eval)(c); }, code), new Promise((_, j) => setTimeout(() => j(new Error("Zeitüberschreitung Szene")), 15000))]); } catch (e) { report.push({ kind, vp: label, scene: sc, issues: ["Fehler: " + e.message.split("\n")[0]] }); continue; }
-      await page.waitForTimeout(220);
+      await page.waitForTimeout(/vorschau2/.test(sc) ? 2500 : 220);
       const issues = await Promise.race([page.evaluate(AUDIT), new Promise(r => setTimeout(() => r(["Prüfung: Zeitüberschreitung"]), 15000))]);
       process.stdout.write(`${kind} ${label} ${sc}: ${issues.length}\n`);
       report.push({ kind, vp: label, scene: sc, issues });

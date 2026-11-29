@@ -100,7 +100,7 @@ const syncNow = async X => { await waitSync(X); await X.w.evaluate(() => cloudSy
   await w.evaluate(() => { const c = DB.cases.find(x => x.objectId === __oid && x.type === "rent"); const p = makeProtocol(DB.settings, c, "Einzug", DB.ui.user, {}); DB.protocols.push(p); window.__pd = p.id; save(); OTAB = "uebergabe"; go("objekt", __oid); });
   const r0 = await w.evaluate(() => objBy(__oid).handover.rooms.map(r => r.name));
   await w.click(".hosh:has-text('Räume') button"); await w.waitForTimeout(200);
-  const idx = r0.findIndex(n => /Schlafzimmer/.test(n)); await w.locator(".ov .hor").nth(idx).locator("input").fill("Arbeitszimmer"); await w.screenshot({ path: path.join(SHOTS, "75_raeume_umbenennen.png") });
+  const idx = r0.findIndex(n => /Schlafzimmer/.test(n)); await w.locator(".ov .hor").nth(idx).locator("input[data-f=name]").fill("Arbeitszimmer"); await w.screenshot({ path: path.join(SHOTS, "75_raeume_umbenennen.png") });
   await w.click(".ov [data-x=ok]"); await w.waitForTimeout(250);
   const rn = await w.evaluate(() => ({ obj: objBy(__oid).handover.rooms.map(r => r.name), draft: pById(__pd).sections.find(s => s.type === "rooms").rooms.map(r => r.name), signed: DB.protocols[0].sections.find(s => s.type === "rooms").rooms.map(r => r.name) }));
   ok(rn.obj.includes("Arbeitszimmer") && !rn.obj.includes("Schlafzimmer"), "Raum am Objekt umbenannt");

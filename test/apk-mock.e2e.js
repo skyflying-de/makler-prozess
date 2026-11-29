@@ -85,7 +85,7 @@ async function nativeHttp({ method, url, headers, bodyB64 }) {
   await B.w.evaluate(() => { const p = DB.protocols[0]; printDoc(buildProtoDoc(p), "Protokoll.pdf"); }); await B.w.waitForTimeout(300);
   await B.w.click(".pvov [data-x=pdf]"); await B.w.waitForFunction(() => window.__native.shares.length > 0, null, { timeout: 30000 });
   let sh = await B.w.evaluate(() => window.__native);
-  ok(sh.shares[0].files[0].endsWith("teilen/Protokoll.pdf") && sh.files["teilen/Protokoll.pdf"] > 1000, "PDF erzeugt und über Android-Teilen angeboten");
+  { const f = sh.shares[0].files[0], k = Object.keys(sh.files).find(x => x.startsWith("teilen/") && x.endsWith(".pdf")); ok(/teilen\/.+\.pdf$/.test(f) && k && sh.files[k] > 1000, "PDF erzeugt und über Android-Teilen angeboten"); }
   await B.w.evaluate(() => window.__native.listeners.backButton.forEach(f => f())); await B.w.waitForTimeout(200);
   ok(await B.w.locator(".pvov").count() === 0, "Zurück-Taste schließt die Druckvorschau");
   const mailOk = await B.w.evaluate(async () => {
